@@ -67,3 +67,41 @@ The goal is not generality, but **transparent, auditable decision support for me
 ## System Design
 
 The agent is implemented as an explicit **decision graph using LangGraph**, where each node corresponds to a distinct measurement or evaluation step:
+
+Question
+↓
+Estimand Proposal
+↓
+Identification Choice
+↓
+Estimation
+↓
+Diagnostics
+↓
+Credibility Assessment
+↓
+Recommendation
+
+Conditional transitions allow the agent to revise decisions or recommend experimentation when diagnostics fail.
+
+This design makes the agent’s reasoning process:
+- explicit,
+- inspectable, and
+- evaluable at each stage.
+
+---
+
+## Evaluation Philosophy
+
+This project treats **evaluation as part of the agent’s behavior**, not just an external metric.
+
+Evaluation mechanisms include:
+- rule-based diagnostic checks (e.g., pre-trend comparisons),
+- qualitative credibility scoring (Low / Medium / High),
+- explicit fallback rules when observational evidence is insufficient.
+
+The agent is designed to **recognize when it should not be confident**, and to surface that uncertainty to the user.
+
+---
+
+## Repository Structure
